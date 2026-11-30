@@ -11,7 +11,7 @@ export function Footer() {
         </div>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
-            {NAV.map((n) => <li key={n.href}><a href={n.href} className="text-muted-foreground transition-colors hover:text-cyan">{n.label}</a></li>)}
+            {NAV.map((n) => <li key={n.href}><a href={n.href} className="inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-cyan">{n.label}</a></li>)}
           </ul>
         </nav>
       </div>

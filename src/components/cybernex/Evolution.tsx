@@ -15,13 +15,13 @@ export function Evolution() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const h = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
   return (
-    <section id="evolution" className="relative scroll-mt-20 py-28">
+    <section id="evolution" tabIndex={-1} className="section-band relative">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <SectionHeading eyebrow="Evolution" title={<>From tools to <span className="text-neon">symbiosis</span></>} text="A conceptual timeline of how humans and machines have grown closer." />
-        <div ref={ref} className="relative mt-20">
+        <div ref={ref} className="relative mt-12">
           <div className="absolute left-4 top-0 h-full w-px bg-border md:left-1/2" aria-hidden />
           <motion.div style={{ height: h }} className="absolute left-4 top-0 w-px bg-neon glow-cyan md:left-1/2" aria-hidden />
-          <ol className="space-y-14">
+          <ol className="space-y-8">
             {ERAS.map((e, i) => {
               const left = i % 2 === 0;
               return (

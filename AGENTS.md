@@ -33,3 +33,5 @@ use the editor.
 - Landing page sections live in src/components/cybernex/ and are composed in src/routes/index.tsx; in-page nav uses hash anchors because it is a single landing page by design.
 - Colors (cyan, violet, glass, gradients, glows) are tokens/utilities in src/styles.css; components never hard-code colors.
 - Animations use framer-motion inside MotionConfig reducedMotion="user" plus a CSS reduced-motion override, so motion-sensitive visitors get a static page.
+- Section navigation uses the landing page's shared click handler, document scroll offset, and focusable targets; explicit scrolling avoids router hash resets and maintains fixed-navbar clearance and keyboard focus.
+- Serve responsive WebP renditions of the existing source photos, preloading only the hero; this reduces transfer size without replacing the artwork.

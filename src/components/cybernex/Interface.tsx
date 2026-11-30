@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Activity, Battery, Eye, ShieldCheck, Thermometer, Wifi } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Reveal, SectionHeading } from "./shared";
@@ -10,7 +10,8 @@ function NeuralMap() {
   return (
     <svg viewBox="0 0 100 100" className="h-full w-full" role="img" aria-label="Simulated neural activity network">
       {LINKS.map(([a, b], i) => {
-        const p = NODES[a]!; const q = NODES[b]!;
+        const p = NODES[a]; const q = NODES[b];
+        if (!p || !q) return null;
         return (
           <g key={i}>
             <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke="var(--border)" strokeWidth=".4" />
@@ -46,39 +47,40 @@ const STATUS = [
 ];
 
 export function Interface() {
+  const reducedMotion = useReducedMotion();
   return (
-    <section id="interface" className="relative scroll-mt-20 py-28">
+    <section id="interface" tabIndex={-1} className="section-band relative">
       <div className="absolute inset-0 cyber-grid opacity-60" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading eyebrow="Interactive interface" title={<>Inside the <span className="text-neon">cyborg mind</span></>} text="A holographic look at how an augmented system might monitor itself in real time." />
-        <Reveal className="mt-16">
-          <div className="glass relative overflow-hidden rounded-3xl p-5 glow-violet sm:p-8">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
-              <div className="flex items-center gap-3"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-cyan" /><span className="font-display text-sm tracking-[0.2em]">CNX-OS // UNIT 07</span></div>
-              <span className="rounded-full border border-violet/50 bg-violet/10 px-3 py-1 text-xs font-medium text-foreground">Simulated concept data — not real measurements</span>
+        <Reveal className="mt-10">
+          <div className="glass relative overflow-hidden rounded-3xl p-4 glow-violet sm:p-6">
+            <div className="mb-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border pb-4 sm:flex sm:justify-between">
+              <div className="col-span-2 flex min-w-0 items-center gap-3 sm:col-span-1"><span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-cyan" /><span className="font-display text-xs tracking-[0.1em] sm:text-sm sm:tracking-[0.2em]">CNX-OS // UNIT 07</span></div>
+              <span className="col-span-2 rounded-full border border-violet/50 bg-violet/10 px-3 py-1 text-xs font-medium leading-relaxed text-foreground">Simulated concept data — not real measurements</span>
             </div>
-            <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-              <div className="relative rounded-2xl border border-border bg-background/60 p-4">
+            <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-6">
+              <div className="relative min-w-0 border-b border-border pb-4 md:border-b-0 md:border-r md:pr-6 md:pb-0">
                 <p className="text-xs uppercase tracking-widest text-muted-foreground">Neural activity map · simulated</p>
-                <div className="mx-auto aspect-square max-w-md"><NeuralMap /></div>
+                 <div className="mx-auto aspect-square w-full max-w-[22rem]"><NeuralMap /></div>
               </div>
-              <div className="flex flex-col gap-4">
+              <div className="grid min-w-0 grid-cols-2 content-start gap-3">
                 {STATUS.map((s, i) => (
-                  <div key={s.label} className="rounded-xl border border-border bg-background/60 p-4">
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="flex items-center gap-2 text-muted-foreground"><s.icon className="h-4 w-4 text-cyan" />{s.label}</span>
-                      <span className="font-display text-foreground">{s.value}%</span>
+                  <div key={s.label} className="min-w-0 rounded-lg border border-border bg-background/60 p-3 sm:p-4">
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 text-xs sm:text-sm">
+                      <span className="flex min-w-0 flex-col gap-2 text-muted-foreground lg:flex-row"><s.icon className="h-4 w-4 shrink-0 text-cyan" />{s.label}</span>
+                      <span className="shrink-0 font-display text-foreground">{s.value}%</span>
                     </div>
-                    <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
-                      <motion.div className={`h-full rounded-full ${s.color}`} initial={{ width: 0 }} whileInView={{ width: `${s.value}%` }} viewport={{ once: true }} transition={{ duration: 1.2, delay: i * 0.15 }} />
+                    <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted" role="meter" aria-label={s.label} aria-valuenow={s.value} aria-valuemin={0} aria-valuemax={100}>
+                      <motion.div className={`h-full rounded-full ${s.color}`} style={{ width: `${s.value}%` }} initial={reducedMotion ? false : { width: 0 }} whileInView={{ width: `${s.value}%` }} viewport={{ once: true }} transition={{ duration: reducedMotion ? 0 : 1.2, delay: reducedMotion ? 0 : i * 0.15 }} />
                     </div>
                   </div>
                 ))}
-                <div className="rounded-xl border border-border bg-background/60 p-4">
+                <div className="col-span-2 rounded-lg border border-border bg-background/60 p-3 sm:p-4">
                   <p className="text-xs uppercase tracking-widest text-muted-foreground">Synaptic waveform · simulated</p>
                   <Wave />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="col-span-2 grid grid-cols-2 gap-3">
                   <div className="rounded-xl border border-border bg-background/60 p-4"><ShieldCheck className="h-5 w-5 text-cyan" /><p className="mt-2 text-xs text-muted-foreground">Ethics core</p><p className="font-display text-sm">ENGAGED</p></div>
                   <div className="rounded-xl border border-border bg-background/60 p-4"><Eye className="h-5 w-5 text-violet" /><p className="mt-2 text-xs text-muted-foreground">Vision array</p><p className="font-display text-sm">CALIBRATED</p></div>
                 </div>

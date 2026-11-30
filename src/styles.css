@@ -129,8 +129,11 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   h1, h2, h3, h4 { font-family: var(--font-display); }
+  p { line-height: 1.65; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+  section[tabindex="-1"]:focus { outline: none; }
   ::selection { background: oklch(0.85 0.155 205 / 35%); }
 }
 
@@ -145,6 +148,17 @@
   color: transparent;
 }
 @utility bg-neon { background: var(--gradient-neon); }
+@utility section-band { padding-block: 3rem; }
+
+.hero-visual { width: min(100%, 24rem); }
+@media (min-width: 768px) {
+  .hero-section { min-height: min(760px, calc(100svh - 24px)); }
+  .hero-visual { width: min(100%, 25rem, calc((100svh - 208px) * 0.8)); }
+  .section-band { padding-block: 4rem; }
+}
+@media (min-width: 1024px) {
+  .section-band { padding-block: 4.5rem; }
+}
 @utility glow-cyan { box-shadow: var(--glow-cyan); }
 @utility glow-violet { box-shadow: var(--glow-violet); }
 @utility cyber-grid {

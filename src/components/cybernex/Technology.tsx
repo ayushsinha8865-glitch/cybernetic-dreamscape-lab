@@ -11,10 +11,10 @@ const ITEMS = [
 
 export function Technology() {
   return (
-    <section id="technology" className="relative scroll-mt-20 py-28">
+    <section id="technology" tabIndex={-1} className="section-band relative">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading eyebrow="Advanced technology" title={<>Engineered for the <span className="text-neon">augmented era</span></>} text="Four foundational systems power the CYBERNEX concept — each designed to amplify, never replace, what makes us human." />
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:gap-6">
           {ITEMS.map((it, i) => (
             <Reveal key={it.title} delay={i * 0.1}>
               <motion.article whileHover={{ y: -8 }} className="group glass relative h-full overflow-hidden rounded-2xl p-7 transition-colors duration-300 hover:border-cyan">
@@ -25,7 +25,7 @@ export function Technology() {
                   </div>
                   <span className="font-display text-sm text-muted-foreground">{it.tag}</span>
                 </div>
-                <h3 className="mt-8 text-lg font-bold">{it.title}</h3>
+                <h3 className="mt-6 text-lg font-bold">{it.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{it.text}</p>
                 <div className="mt-6 h-px w-full origin-left scale-x-0 bg-neon transition-transform duration-500 group-hover:scale-x-100" />
               </motion.article>
