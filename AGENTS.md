@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Landing page sections live in src/components/cybernex/ and are composed in src/routes/index.tsx; in-page nav uses hash anchors because it is a single landing page by design.
+- Colors (cyan, violet, glass, gradients, glows) are tokens/utilities in src/styles.css; components never hard-code colors.
+- Animations use framer-motion inside MotionConfig reducedMotion="user" plus a CSS reduced-motion override, so motion-sensitive visitors get a static page.
